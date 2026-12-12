@@ -12,6 +12,10 @@ use bevy_fluent::prelude::*;
 use crate::{
     DEFAULT_LANG_ID,
     loading::LocalizationAssetLoadingPlugin,
+    localized_name::LocalizedNamePlugin,
+    localized_text::LocalizedTextPlugin,
+    localized_text_2d::LocalizedText2dPlugin,
+    localized_text_span::LocalizedTextSpanPlugin,
     prelude::{DefaultLocale, LocaleChanged, SupportedLocales},
     resources::LocalizationFolderHandle,
 };
@@ -20,16 +24,20 @@ pub struct LocalizationPlugin;
 
 impl Plugin for LocalizationPlugin {
     fn build(&self, app: &mut App) {
-        app.add_plugins((LocalizationAssetLoadingPlugin, FluentPlugin));
+        app.add_plugins((
+            LocalizationAssetLoadingPlugin,
+            FluentPlugin,
+            LocalizedNamePlugin,
+        ));
 
         #[cfg(feature = "text")]
-        app.add_plugins(crate::localized_text::LocalizedTextPlugin);
+        app.add_plugins(LocalizedTextPlugin);
 
         #[cfg(feature = "text_2d")]
-        app.add_plugins(crate::localized_text_2d::LocalizedText2dPlugin);
+        app.add_plugins(LocalizedText2dPlugin);
 
         #[cfg(feature = "text_span")]
-        app.add_plugins(crate::localized_text_span::LocalizedTextSpanPlugin);
+        app.add_plugins(LocalizedTextSpanPlugin);
 
         app.add_message::<LocaleChanged>();
 

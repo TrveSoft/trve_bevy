@@ -1,6 +1,7 @@
 mod events;
 mod loading;
 mod localization_manager;
+mod localized_name;
 #[cfg(feature = "text")]
 mod localized_text;
 #[cfg(feature = "text_2d")]
@@ -18,6 +19,7 @@ pub mod prelude {
 
     pub use events::LocaleChanged;
     pub use localization_manager::LocalizationManager;
+    pub use localized_name::LocalizedName;
     #[cfg(feature = "text")]
     pub use localized_text::LocalizedText;
     #[cfg(feature = "text_2d")]
