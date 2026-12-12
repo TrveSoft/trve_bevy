@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1](https://github.com/TrveSoft/trve_bevy/compare/trve_bevy_localization-v0.4.0...trve_bevy_localization-v0.4.1) - 2026-12-12
+
+### Added
+
+- *(trve_bevy_localization)* Adds LocalizedNamePlugin
+
+### Other
+
+- *(trve_bevy_localization)* Update README.md
+
 ## [0.4.0](https://github.com/TrveSoft/trve_bevy/compare/trve_bevy_localization-v0.3.1...trve_bevy_localization-v0.4.0) - 2026-11-09
 
 ### Added
